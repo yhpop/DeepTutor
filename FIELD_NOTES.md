@@ -60,3 +60,18 @@ A local CLI and an MCP server shared operations for reading progress, scheduling
 ## What should stay local
 
 The service manager, private tunnel, power policy, account data, browser profiles, class materials and reminder schedule belong to the deployment. For upgrades, check the installed version and integration compatibility, then replay a small synthetic workflow on a copy. A live health endpoint does not prove that the search connector, background sync or a saved lesson still works. The existing [plugin manifest](docs-for-dev/PLUGINS.md) already covers tools and capabilities. The open question is whether a worker can supply a provider choice in Settings with its own health check and lifecycle, without patching an installed package.
+
+## Follow-up PRs and issues
+
+Additional items filed after the initial revision above (pinned at `fceb447d` for earlier references):
+
+| Area | Item | Summary |
+| --- | --- | --- |
+| Mastery API | [PR 4195](https://github.com/HKUDS/DeepTutor/pull/4195) | Return `deferred_at` from the objective defer endpoint (acceptance case above; related to [#1604](https://github.com/HKUDS/DeepTutor/discussions/1604)). |
+| LLM failover | [PR 4196](https://github.com/HKUDS/DeepTutor/pull/4196) | Preserve scalar error category and HTTP status across retry exhaustion (follow-up to [#3341](https://github.com/HKUDS/DeepTutor/issues/3341) and the offline reproducer above). |
+| Search moderation | [PR 4197](https://github.com/HKUDS/DeepTutor/pull/4197) | Fall back to an official OpenAI catalog connection for Moderation when no env var is set. |
+| Agents / CLI | [Feature 4198](https://github.com/HKUDS/DeepTutor/issues/4198) | Expose Antigravity CLI (`agy`) as an LLM provider with per-connection profile isolation (related to [#3672](https://github.com/HKUDS/DeepTutor/discussions/3672)). |
+| External automation API | [Feature 4199](https://github.com/HKUDS/DeepTutor/issues/4199) | Global cron CRUD API, revocable admin service tokens, and task-board card deletion (related to [#1604](https://github.com/HKUDS/DeepTutor/discussions/1604)). |
+| Subagent discovery | [Bug 4200](https://github.com/HKUDS/DeepTutor/issues/4200) | Subagent CLI detection misses `~/.local/bin` and user tool dirs under stripped daemon `PATH`. |
+| Usage ledger | [Feature 4201](https://github.com/HKUDS/DeepTutor/issues/4201) | Log non-LLM API calls (embeddings, search, images, audio, vector stores) in `usage.sqlite3`. |
+| Codex transport | [Bug 4202](https://github.com/HKUDS/DeepTutor/issues/4202) | `OpenAICodexProvider` creates a new `httpx.AsyncClient` per request with minimal transport diagnostics. |
